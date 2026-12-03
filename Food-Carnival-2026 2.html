@@ -1,0 +1,800 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Food Carnival 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Poppins:wght@400;500;600&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          deep: "#7A0F14", crimson: "#B3171D", tangerine: "#F26B1D",
+          sun: "#FFC93C", cream: "#FFF4E0", sand: "#FBE6C2", ink: "#140B0A"
+        },
+        fontFamily: {
+          display: ["Montserrat", "system-ui", "sans-serif"],
+          body: ["Poppins", "system-ui", "sans-serif"]
+        }
+      }
+    }
+  };
+</script>
+<style>
+  /* Layout: sticky glass nav, striped awning hero, alternating red / yellow / cream / ink bands.
+     Palette tokens: deep red, crimson, tangerine, sun yellow, cream, ink. Display: Montserrat 900, body: Poppins. */
+  :root {
+    --deep: #7A0F14; --crimson: #B3171D; --tangerine: #F26B1D;
+    --sun: #FFC93C; --cream: #FFF4E0; --sand: #FBE6C2; --ink: #140B0A;
+    color-scheme: light;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink); color: var(--cream);
+    font-family: "Poppins", system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--ink); z-index: 60; }
+  section[id] { scroll-margin-top: 72px; }
+  .wrap {
+    max-width: 1200px; margin-inline: auto;
+    padding-left: max(clamp(16px, 4vw, 32px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(16px, 4vw, 32px), env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3, h4 { font-family: "Montserrat", system-ui, sans-serif; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+  /* loading screen: pure CSS so it always clears */
+  #loader { position: fixed; inset: 0; z-index: 100; background: var(--ink); display: grid; place-items: center; animation: loaderOut .55s ease .95s forwards; }
+  @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+  .loader-bar { width: 160px; height: 4px; border-radius: 9px; background: rgba(255,244,224,.18); overflow: hidden; }
+  .loader-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--tangerine), var(--sun)); transform: translateX(-100%); animation: fill .9s ease-out forwards; }
+  @keyframes fill { to { transform: none; } }
+  .loader-spin { animation: spin 1.4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* hero */
+  .hero-bg {
+    background:
+      radial-gradient(900px 520px at 85% 15%, rgba(242,107,29,.55), transparent 62%),
+      radial-gradient(700px 500px at 0% 100%, rgba(255,201,60,.18), transparent 60%),
+      linear-gradient(165deg, #8E1218 0%, #5A0A0E 55%, #1E0A09 100%);
+  }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,244,224,.10) 1.5px, transparent 1.5px); background-size: 26px 26px; mask-image: linear-gradient(#000, transparent 85%); -webkit-mask-image: linear-gradient(#000, transparent 85%); }
+  .awning {
+    position: absolute; left: 0; right: 0; top: 0; height: 60px;
+    background: repeating-linear-gradient(90deg, #C8281E 0 40px, #FFF4E0 40px 80px);
+    -webkit-mask: linear-gradient(#000, #000) top / 100% 30px no-repeat, radial-gradient(circle at 20px 0, #000 19.5px, transparent 20px) 0 30px / 40px 30px repeat-x;
+    mask: linear-gradient(#000, #000) top / 100% 30px no-repeat, radial-gradient(circle at 20px 0, #000 19.5px, transparent 20px) 0 30px / 40px 30px repeat-x;
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,.35));
+  }
+  .grad-text { background: linear-gradient(95deg, #FFC93C 0%, #FF9A2E 55%, #F26B1D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.55s + var(--d, 0s)); }
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  .plate { background: radial-gradient(circle at 35% 28%, #fffaf0, #f4dfb9 68%, #d9b98a); box-shadow: 0 50px 90px -24px rgba(0,0,0,.65), inset 0 0 0 10px rgba(255,255,255,.35); }
+  .float { animation: float 6s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .spin-slow { animation: spin 90s linear infinite; }
+  .fshadow { filter: drop-shadow(0 14px 14px rgba(0,0,0,.35)); }
+
+  .marquee { display: flex; width: max-content; animation: marq 32s linear infinite; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+
+  .glass { background: rgba(255,244,224,.10); border: 1px solid rgba(255,244,224,.22); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .glass-dark { background: rgba(20,11,10,.62); border: 1px solid rgba(255,244,224,.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+  /* scroll reveal: starts visible, only slides */
+  .reveal { translate: 0 26px; transition: translate .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { translate: 0 0; }
+
+  input[type="file"].hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    #loader { display: none; }
+  }
+</style>
+
+<div id="loader" aria-hidden="true">
+  <div style="text-align:center">
+    <svg class="loader-spin" width="84" height="84" viewBox="0 0 200 200" style="margin:0 auto 18px;display:block">
+      <circle cx="100" cy="100" r="92" fill="#D98A2B"/><circle cx="100" cy="100" r="76" fill="#FFD25A"/>
+      <circle cx="100" cy="58" r="13" fill="#C62828"/><circle cx="142" cy="88" r="13" fill="#C62828"/>
+      <circle cx="126" cy="140" r="13" fill="#C62828"/><circle cx="74" cy="142" r="13" fill="#C62828"/><circle cx="58" cy="92" r="13" fill="#C62828"/>
+    </svg>
+    <div style="font-family:Montserrat,system-ui,sans-serif;font-weight:900;letter-spacing:.22em;font-size:13px;color:#FFF4E0;margin-bottom:14px">FOOD CARNIVAL 2026</div>
+    <div class="loader-bar" style="margin:0 auto"><i></i></div>
+  </div>
+</div>
+
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react = window.React;</script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://unpkg.com/lucide-react@0.263.1/dist/umd/lucide-react.min.js"></script>
+
+<script>
+/* =====================================================================
+   EDIT HERE — school details, team, contact number, event date, ingredients needed
+   ===================================================================== */
+const CONFIG = {
+  school: "NEW ERA SCHOOL",
+  eventTitle: "FOOD CARNIVAL 2026",
+  eventDate: "[EVENT DATE]",
+  tagline: "Where Flavours Meet Celebration!",
+  closingTagline: "Together, Let's Make Every Bite Count!",
+
+  // WhatsApp number: country code + number, digits only (example: 919876543210)
+  whatsapp: "919213502410",
+  // How the number is shown on the page
+  phoneDisplay: "+91 92135 02410",
+
+  // Food Carnival menu. art: Sandwich, Waffle, Bowl, Cup or Fries
+  menu: [
+    { name: "Cheese Chilli Sandwich", art: "Sandwich", bg: "linear-gradient(150deg,#FFC93C,#F26B1D)" },
+    { name: "Waffle", art: "Waffle", bg: "linear-gradient(150deg,#F6A21E,#B3171D)" },
+    { name: "Chocolate & Strawberry Bowl", art: "Bowl", bg: "linear-gradient(150deg,#FF8FAB,#7A0F14)" },
+    { name: "Cold Drinks", art: "Cup", bg: "linear-gradient(150deg,#F26B1D,#FFC93C)" },
+    { name: "French Fries", art: "Fries", bg: "linear-gradient(150deg,#B3171D,#F26B1D)" }
+  ],
+
+  // Add a member by copying a line. photo: a image link or null (you can also add photos on the page in Edit mode).
+  team: [
+    { name: "Jaydeep Solanki", role: "Team Leader", photo: null },
+    { name: "Harsh Dhamecha", role: "Team Member", photo: null },
+    { name: "Daksh Maheta", role: "Team Member", photo: null },
+    { name: "Soham Krishnani", role: "Team Member", photo: null },
+    { name: "Numan Khan", role: "Team Member", photo: null }
+  ],
+
+  ingredients: [
+    {
+      id: "Sandwich", title: "SANDWICH INGREDIENTS", icon: "Wheat", forItem: "Cheese Chilli Sandwich",
+      items: ["Bread", "Cheese slices / cheese spread", "Butter", "Chilli flakes and seasoning", "Capsicum and onion"]
+    },
+    {
+      id: "Waffle", title: "WAFFLE INGREDIENTS", icon: "Cookie", forItem: "Waffle",
+      items: ["Waffle batter or ready mix", "Butter", "Chocolate syrup"]
+    },
+    {
+      id: "Bowl", title: "CHOCOLATE & STRAWBERRY", icon: "Cherry", forItem: "Chocolate & Strawberry Bowl",
+      items: ["Chocolate (chips or compound)", "Fresh strawberries", "Cream"]
+    },
+    {
+      id: "Drinks", title: "COLD DRINKS", icon: "CupSoda", forItem: "Cold Drinks",
+      items: ["Soft drink bottles", "Ice", "Cups and straws"]
+    },
+    {
+      id: "Fries", title: "FRENCH FRIES", icon: "Utensils", forItem: "French Fries",
+      items: ["Frozen french fries or potatoes", "Cooking oil", "Salt and peri-peri masala", "Paper cones or boxes"]
+    },
+    {
+      id: "Supplies", title: "STALL SUPPLIES", icon: "Package", forItem: "Whole stall",
+      items: ["Disposable plates and spoons", "Tissues and napkins", "Gas cylinder / cooking fuel", "Packaging bags"]
+    }
+  ]
+};
+</script>
+
+<script>
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+const LU = window.LucideReact || {};
+
+const Icon = ({ name, size = 20, className = "", ...rest }) => {
+  const C = LU[name];
+  return C
+    ? html`<${C} size=${size} className=${className} aria-hidden="true" ...${rest} />`
+    : html`<span className=${className} style=${{ display: "inline-block", width: size, height: size }} />`;
+};
+
+const go = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}` + (text ? `?text=${encodeURIComponent(text)}` : "");
+
+const readImage = (file, max = 600) => new Promise((resolve, reject) => {
+  const fr = new FileReader();
+  fr.onerror = reject;
+  fr.onload = () => {
+    const img = new Image();
+    img.onerror = reject;
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.86));
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+});
+
+/* ---------------- Food illustrations ---------------- */
+const Pizza = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Pizza">
+  <circle cx="100" cy="100" r="94" fill="#D98A2B"/>
+  <circle cx="100" cy="100" r="94" fill="none" stroke="#A9601A" strokeWidth="2" strokeOpacity=".5"/>
+  <circle cx="100" cy="100" r="82" fill="#F2B544"/>
+  <circle cx="100" cy="100" r="76" fill="#FFD25A"/>
+  ${[0, 60, 120].map((a) => html`<line key=${a} x1="10" y1="100" x2="190" y2="100" transform=${`rotate(${a} 100 100)`} stroke="#C8841F" strokeOpacity=".55" strokeWidth="2"/>`)}
+  ${[[100, 52], [144, 84], [132, 138], [74, 146], [56, 92], [100, 100]].map(([x, y], i) => html`<g key=${i}>
+    <circle cx=${x} cy=${y} r="14" fill="#C62828"/><circle cx=${x - 4} cy=${y - 3} r="2.4" fill="#8E1B1B"/><circle cx=${x + 4} cy=${y + 4} r="2" fill="#8E1B1B"/></g>`)}
+  ${[[122, 62, 30], [80, 76, -40], [118, 118, 70], [88, 128, 10], [152, 112, -20]].map(([x, y, r], i) => html`<ellipse key=${i} cx=${x} cy=${y} rx="7" ry="3.2" fill="#3E8E41" transform=${`rotate(${r} ${x} ${y})`}/>`)}
+</svg>`;
+
+const Burger = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Burger">
+  <ellipse cx="100" cy="184" rx="72" ry="6" fill="#000" opacity=".18"/>
+  <rect x="30" y="152" width="140" height="28" rx="14" fill="#D98A2B"/>
+  <rect x="26" y="124" width="148" height="28" rx="14" fill="#5A2E1A"/>
+  <path d="M28 116 H172 L160 134 L142 120 L122 136 L100 120 L78 136 L58 120 L40 134 Z" fill="#FFC93C"/>
+  <rect x="32" y="104" width="136" height="12" rx="6" fill="#D63A2F"/>
+  <path d="M26 96 Q38 112 52 98 T80 98 T108 98 T136 98 T164 98 T176 98 V106 H26 Z" fill="#5BA33B"/>
+  <path d="M28 96 Q28 32 100 32 Q172 32 172 96 Z" fill="#E8A03A"/>
+  <path d="M44 84 Q46 52 84 44" fill="none" stroke="#F7C46B" strokeWidth="6" strokeLinecap="round" opacity=".7"/>
+  ${[[78, 62, -20], [104, 52, 10], [128, 66, 25], [96, 76, -8], [140, 84, 35], [64, 82, 20]].map(([x, y, r], i) => html`<ellipse key=${i} cx=${x} cy=${y} rx="6" ry="3" fill="#FFF4E0" transform=${`rotate(${r} ${x} ${y})`}/>`)}
+</svg>`;
+
+const Sandwich = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Sandwich">
+  <ellipse cx="100" cy="184" rx="72" ry="6" fill="#000" opacity=".18"/>
+  <rect x="34" y="154" width="132" height="24" rx="8" fill="#F3CD8A" stroke="#C98B3E" strokeWidth="3"/>
+  <path d="M30 148 Q42 162 56 148 T84 148 T112 148 T140 148 T170 148 V138 H30 Z" fill="#5BA33B"/>
+  <rect x="40" y="136" width="120" height="10" rx="5" fill="#D63A2F"/>
+  <rect x="34" y="114" width="132" height="24" rx="8" fill="#F3CD8A" stroke="#C98B3E" strokeWidth="3"/>
+  <rect x="38" y="106" width="124" height="10" rx="5" fill="#F4A6A0"/>
+  <path d="M34 106 H166 L156 98 H44 Z" fill="#FFC93C"/>
+  <rect x="34" y="74" width="132" height="26" rx="9" fill="#F3CD8A" stroke="#C98B3E" strokeWidth="3"/>
+  <line x1="100" y1="34" x2="100" y2="92" stroke="#C98B3E" strokeWidth="3" strokeLinecap="round"/>
+  <circle cx="100" cy="32" r="8" fill="#6B8E23"/><circle cx="100" cy="32" r="3" fill="#D63A2F"/>
+</svg>`;
+
+const Cup = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Cold drink">
+  <ellipse cx="100" cy="188" rx="48" ry="5" fill="#000" opacity=".18"/>
+  <line x1="106" y1="52" x2="128" y2="10" stroke="#FFC93C" strokeWidth="8" strokeLinecap="round"/>
+  <path d="M60 60 Q100 14 140 60 Z" fill="#FFF4E0" fillOpacity=".55" stroke="#FFF4E0" strokeOpacity=".8" strokeWidth="2"/>
+  <rect x="52" y="58" width="96" height="14" rx="7" fill="#FFF4E0"/>
+  <path d="M58 72 L142 72 L130 178 Q129 186 122 186 L78 186 Q71 186 70 178 Z" fill="#E53935"/>
+  <path d="M63 108 L137 108 L133 140 L67 140 Z" fill="#FFF4E0"/>
+  <circle cx="100" cy="124" r="11" fill="#F26B1D"/><circle cx="100" cy="124" r="5" fill="#FFC93C"/>
+  <path d="M72 80 L78 176" stroke="#fff" strokeOpacity=".28" strokeWidth="4" strokeLinecap="round"/>
+</svg>`;
+
+const Fries = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Fries">
+  <ellipse cx="100" cy="188" rx="56" ry="5" fill="#000" opacity=".18"/>
+  ${[[56, 50, -14], [72, 36, -7], [90, 30, 0], [108, 34, 6], [124, 42, 12], [140, 54, 18]].map(([x, y, a], i) => html`<rect key=${i} x=${x} y=${y} width="15" height="86" rx="3" transform=${`rotate(${a} ${x + 7} ${y + 86})`} fill="#FFC93C" stroke="#E8A03A" strokeWidth="2"/>`)}
+  <path d="M44 100 H156 L142 180 Q141 187 134 187 H66 Q59 187 58 180 Z" fill="#D32F2F"/>
+  <path d="M60 128 Q100 150 140 128 L137 148 Q100 170 63 148 Z" fill="#FFC93C"/>
+</svg>`;
+
+const Cone = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Ice cream">
+  <path d="M62 112 L138 112 L100 192 Z" fill="#E8A03A"/>
+  ${[[78, 112, 112, 150], [100, 112, 88, 150], [122, 112, 88, 150]].map(([x1, y1, x2, y2], i) => html`<line key=${"a" + i} x1=${x1} y1=${y1} x2=${x2} y2=${y2} stroke="#B97A2A" strokeWidth="3" strokeOpacity=".7"/>`)}
+  <line x1="70" y1="132" x2="130" y2="132" stroke="#B97A2A" strokeWidth="3" strokeOpacity=".7"/>
+  <circle cx="100" cy="98" r="35" fill="#FF8FAB"/>
+  <path d="M66 108 Q72 126 80 110 Q88 130 98 112 Q108 132 118 112 Q128 128 134 108 Q100 118 66 108 Z" fill="#FF8FAB"/>
+  <circle cx="100" cy="66" r="29" fill="#7B3F26"/>
+  <path d="M82 54 Q88 44 100 42" fill="none" stroke="#A8643F" strokeWidth="5" strokeLinecap="round"/>
+  <circle cx="100" cy="34" r="9" fill="#D32F2F"/>
+  <path d="M100 26 Q104 14 114 12" fill="none" stroke="#5BA33B" strokeWidth="3" strokeLinecap="round"/>
+</svg>`;
+
+const Waffle = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Waffle">
+  <ellipse cx="100" cy="176" rx="68" ry="6" fill="#000" opacity=".18"/>
+  <rect x="28" y="44" width="144" height="124" rx="24" fill="#E8A03A" stroke="#B97A2A" strokeWidth="4"/>
+  ${[64, 100, 136].map((x) => html`<line key=${"v" + x} x1=${x} y1="48" x2=${x} y2="164" stroke="#B97A2A" strokeWidth="4" strokeOpacity=".75"/>`)}
+  ${[82, 106, 130].map((y) => html`<line key=${"h" + y} x1="32" y1=${y} x2="168" y2=${y} stroke="#B97A2A" strokeWidth="4" strokeOpacity=".75"/>`)}
+  <path d="M32 72 Q56 62 78 76 Q100 92 122 76 Q146 60 168 72 L168 86 Q154 110 142 90 Q130 120 114 94 Q100 128 86 96 Q74 114 64 92 Q52 108 32 90 Z" fill="#5A2E1A"/>
+  <rect x="82" y="104" width="36" height="22" rx="5" fill="#FFE27A" transform="rotate(-6 100 115)"/>
+  <circle cx="142" cy="116" r="15" fill="#D32F2F"/><circle cx="138" cy="112" r="2" fill="#FFF4E0"/><circle cx="146" cy="120" r="2" fill="#FFF4E0"/>
+  <path d="M142 102 Q148 94 156 96" fill="none" stroke="#5BA33B" strokeWidth="4" strokeLinecap="round"/>
+</svg>`;
+
+const Bowl = () => html`<svg viewBox="0 0 200 200" className="h-full w-full" role="img" aria-label="Chocolate and strawberry bowl">
+  <ellipse cx="100" cy="184" rx="62" ry="6" fill="#000" opacity=".18"/>
+  <path d="M26 104 H174 Q172 176 100 178 Q28 176 26 104 Z" fill="#FFF4E0" stroke="#E3C79A" strokeWidth="3"/>
+  <ellipse cx="100" cy="104" rx="74" ry="14" fill="#FFF4E0" stroke="#E3C79A" strokeWidth="3"/>
+  <path d="M34 102 Q40 52 100 50 Q160 52 166 102 Q100 120 34 102 Z" fill="#5A2E1A"/>
+  <path d="M52 84 Q62 62 92 58" fill="none" stroke="#8A5232" strokeWidth="6" strokeLinecap="round" opacity=".8"/>
+  ${[[70, 70], [126, 66], [100, 52], [148, 90], [52, 94]].map(([x, y], i) => html`<g key=${i}>
+    <path d=${`M${x - 14} ${y - 4} Q${x} ${y - 14} ${x + 14} ${y - 4} Q${x + 10} ${y + 16} ${x} ${y + 20} Q${x - 10} ${y + 16} ${x - 14} ${y - 4} Z`} fill="#D32F2F"/>
+    <circle cx=${x - 4} cy=${y + 2} r="1.6" fill="#FFF4E0"/><circle cx=${x + 5} cy=${y + 6} r="1.6" fill="#FFF4E0"/><circle cx=${x} cy=${y + 12} r="1.6" fill="#FFF4E0"/>
+    <path d=${`M${x - 6} ${y - 6} Q${x} ${y - 14} ${x + 6} ${y - 6}`} fill="none" stroke="#5BA33B" strokeWidth="4" strokeLinecap="round"/></g>`)}
+</svg>`;
+
+const MENU_ART = { Sandwich, Waffle, Bowl, Cup, Fries };
+
+/* ---------------- Navigation ---------------- */
+const NAV = [["about", "About"], ["menu", "Menu"], ["gallery", "Gallery"], ["team", "Team"], ["ingredients", "Ingredients"], ["why", "Why Sponsor"], ["enquire", "Enquire"]];
+
+function Logo() {
+  return html`<a href="#top" onClick=${(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex items-center gap-3">
+    <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-sun to-tangerine text-ink shadow-lg"><${Icon} name="Utensils" size=${20} /></span>
+    <span className="leading-none">
+      <span className="block font-display text-[15px] font-black tracking-wide text-cream">FOOD CARNIVAL <span className="text-sun">2026</span></span>
+      <span className="mt-1 block text-[10px] font-medium tracking-[.22em] text-cream/65">${CONFIG.school}</span>
+    </span>
+  </a>`;
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  const jump = (e, id) => { e.preventDefault(); setOpen(false); go(id); };
+  return html`<header className="sticky z-50 border-b border-white/10 bg-ink/85 backdrop-blur-md" style=${{ top: "env(safe-area-inset-top, 0px)" }}>
+    <div className="wrap flex h-16 items-center justify-between gap-4">
+      <${Logo} />
+      <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        ${NAV.map(([id, label]) => html`<a key=${id} href=${"#" + id} onClick=${(e) => jump(e, id)} className="text-sm font-medium text-cream/80 transition-colors hover:text-sun">${label}</a>`)}
+      </nav>
+      <div className="flex items-center gap-2">
+        <a href="#enquire" onClick=${(e) => jump(e, "enquire")} className="hidden rounded-full bg-sun px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-tangerine sm:inline-block">Become a Sponsor</a>
+        <button type="button" aria-label=${open ? "Close menu" : "Open menu"} aria-expanded=${open} onClick=${() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-cream lg:hidden">
+          <${Icon} name=${open ? "X" : "Menu"} size=${22} />
+        </button>
+      </div>
+    </div>
+    ${open && html`<div className="border-t border-white/10 bg-ink/95 lg:hidden">
+      <div className="wrap flex flex-col gap-1 py-4">
+        ${NAV.map(([id, label]) => html`<a key=${id} href=${"#" + id} onClick=${(e) => jump(e, id)} className="rounded-xl px-3 py-3 text-base font-medium text-cream/90 hover:bg-white/5">${label}</a>`)}
+        <a href="#enquire" onClick=${(e) => jump(e, "enquire")} className="mt-2 rounded-full bg-sun px-5 py-3 text-center font-bold text-ink">Become a Sponsor</a>
+      </div>
+    </div>`}
+  </header>`;
+}
+
+/* ---------------- Hero ---------------- */
+const H1 = "block text-[clamp(3rem,13vw,5.5rem)] lg:text-[clamp(3.5rem,7vw,6.2rem)]";
+
+function Hero() {
+  return html`<section id="top" className="hero-bg relative overflow-hidden text-cream">
+    <div className="awning" aria-hidden="true"></div>
+    <div className="dots" aria-hidden="true"></div>
+    <div className="pointer-events-none absolute -left-24 top-40 h-72 w-72 rounded-full bg-tangerine/25 blur-3xl" aria-hidden="true"></div>
+    <div className="wrap relative grid items-center gap-12 pb-16 pt-24 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-24 lg:pt-28">
+      <div className="min-w-0">
+        <div className="rise inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-semibold tracking-[.18em] text-sun">
+          <${Icon} name="GraduationCap" size=${16} /> ${CONFIG.school}
+        </div>
+        <h1 className="rise mt-6 font-display font-black uppercase leading-[.92] tracking-tight" style=${{ "--d": ".08s" }}>
+          <span className=${H1 + " text-cream"}>Food</span>
+          <span className=${H1 + " grad-text"}>Carnival</span>
+          <span className="mt-4 inline-block -rotate-2 rounded-2xl bg-sun px-5 py-1 text-[clamp(2rem,7vw,3.4rem)] text-ink shadow-xl">2026</span>
+        </h1>
+        <p className="rise mt-7 flex items-center gap-3 text-xs font-semibold tracking-[.28em] text-sun sm:text-sm" style=${{ "--d": ".16s" }}>
+          <span className="h-px w-8 bg-sun/70"></span> OFFICIAL SPONSORSHIP PROPOSAL
+        </p>
+        <p className="rise mt-4 max-w-md text-2xl font-medium italic leading-snug text-cream/95" style=${{ "--d": ".24s" }}>“${CONFIG.tagline}”</p>
+        <div className="rise mt-9 flex flex-col gap-3 sm:flex-row" style=${{ "--d": ".32s" }}>
+          <button type="button" onClick=${() => go("enquire")} className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun px-8 py-4 font-bold text-ink shadow-[0_14px_34px_-10px_rgba(255,201,60,.8)] transition hover:-translate-y-0.5 hover:bg-tangerine hover:text-cream">
+            Become a Sponsor <${Icon} name="Sparkles" size=${18} />
+          </button>
+          <button type="button" onClick=${() => go("ingredients")} className="inline-flex items-center justify-center gap-2 rounded-full glass px-8 py-4 font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-white/20">
+            See What We Need <${Icon} name="ArrowUp" size=${18} className="rotate-90" />
+          </button>
+        </div>
+        <p className="rise mt-8 inline-flex items-center gap-2 text-sm text-cream/75" style=${{ "--d": ".4s" }}><${Icon} name="Calendar" size=${16} className="text-sun" /> Event date: <strong className="font-semibold text-cream">${CONFIG.eventDate}</strong></p>
+      </div>
+
+      <div className="rise relative mx-auto aspect-square w-full max-w-[520px]" style=${{ "--d": ".2s" }} aria-hidden="true">
+        <div className="plate absolute inset-[7%] rounded-full"></div>
+        <div className="spin-slow fshadow absolute inset-[15%]"><${Pizza} /></div>
+        <div className="absolute left-[-1%] top-[6%] w-[24%]" style=${{ rotate: "-12deg" }}><div className="float fshadow" style=${{ "--fd": "0s" }}><${Cone} /></div></div>
+        <div className="absolute right-[-1%] top-[2%] w-[27%]" style=${{ rotate: "10deg" }}><div className="float fshadow" style=${{ "--fd": "-2s" }}><${Cup} /></div></div>
+        <div className="absolute bottom-[0%] left-[-3%] w-[36%]" style=${{ rotate: "-6deg" }}><div className="float fshadow" style=${{ "--fd": "-1s" }}><${Burger} /></div></div>
+        <div className="absolute bottom-[4%] right-[-2%] w-[29%]" style=${{ rotate: "8deg" }}><div className="float fshadow" style=${{ "--fd": "-3.5s" }}><${Fries} /></div></div>
+        <div className="absolute left-[-3%] top-[41%] grid aspect-square w-[22%] place-items-center rounded-full bg-sun text-center font-display font-black leading-tight text-ink shadow-xl" style=${{ rotate: "-12deg" }}>
+          <span className="text-[clamp(.5rem,2.2vw,.72rem)] tracking-wide">SPONSOR<br />WITH<br /><span className="text-[clamp(.9rem,3.8vw,1.3rem)] text-crimson">FOOD</span></span>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function Marquee() {
+  const items = ["Pizza", "Burgers", "Sandwiches", "Cold Drinks", "Fries", "Ice Cream", "Students", "Teachers", "Parents", "Visitors"];
+  const row = html`<div className="flex items-center">${items.map((t, i) => html`<span key=${i} className="flex items-center gap-6 pr-6 font-display text-lg font-black uppercase tracking-wider text-ink sm:text-xl">${t}<span className="h-2.5 w-2.5 rounded-full bg-deep"></span></span>`)}</div>`;
+  return html`<div className="overflow-hidden bg-sun py-3.5" aria-hidden="true"><div className="marquee">${row}${row}</div></div>`;
+}
+
+/* ---------------- About ---------------- */
+const Eyebrow = ({ children, light }) => html`<p className=${"mb-3 text-xs font-bold tracking-[.3em] " + (light ? "text-sun" : "text-crimson")}>${children}</p>`;
+
+function About() {
+  const cards = [
+    ["Utensils", "Food & Entertainment", "Delicious food and refreshing beverages for everyone who walks in."],
+    ["Users", "Student Participation", "Our students take an active part in making the carnival happen."],
+    ["PartyPopper", "Community Celebration", "Students, teachers, parents and visitors come together to celebrate."],
+    ["Store", "Business Opportunities", "Promote your business and connect with our school community."]
+  ];
+  return html`<section id="about" className="bg-cream py-20 text-ink sm:py-28">
+    <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div className="reveal min-w-0">
+        <${Eyebrow}>WHO WE ARE<//>
+        <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">About the <span className="text-crimson">Food Carnival</span></h2>
+        <div className="mt-3 h-1.5 w-20 rounded-full bg-tangerine"></div>
+        <p className="mt-7 text-lg leading-relaxed text-ink/80">Our school is organizing an exciting Food Carnival where students, teachers, parents and visitors will come together to enjoy delicious food, refreshing beverages and an unforgettable experience.</p>
+        <p className="mt-4 text-lg leading-relaxed text-ink/80">We invite local food shops, restaurants, cafes and suppliers to sponsor our stall with the ingredients we need, instead of money. Your shop gets noticed by our school community while you help us serve a great carnival.</p>
+        <button type="button" onClick=${() => go("ingredients")} className="mt-8 inline-flex items-center gap-2 rounded-full bg-deep px-7 py-3.5 font-bold text-cream transition hover:bg-crimson">See sponsorship plans</button>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        ${cards.map(([icon, title, text], i) => html`<div key=${title} className="reveal group min-w-0 rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_10px_30px_-18px_rgba(122,15,20,.5)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-20px_rgba(122,15,20,.55)]" style=${{ "--d": i * 0.08 + "s" }}>
+          <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-tangerine to-crimson text-cream transition group-hover:rotate-6"><${Icon} name=${icon} size=${24} /></span>
+          <h3 className="font-display text-lg font-extrabold">${title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink/70">${text}</p>
+        </div>`)}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Menu ---------------- */
+function Menu() {
+  return html`<section id="menu" className="relative overflow-hidden py-20 text-cream sm:py-28" style=${{ background: "radial-gradient(800px 460px at 85% 0%, rgba(242,107,29,.4), transparent 62%), linear-gradient(180deg,#7A0F14,#4A080C)" }}>
+    <div className="dots" aria-hidden="true"></div>
+    <div className="wrap relative">
+      <div className="reveal max-w-2xl">
+        <${Eyebrow} light=${true}>FOOD CARNIVAL MENU<//>
+        <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">What we are <span className="grad-text">serving</span></h2>
+        <p className="mt-4 text-lg text-cream/75">Five favourites for students, parents and visitors on the day.</p>
+      </div>
+      <div className="reveal mt-12 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-5">
+        ${CONFIG.menu.map((m, i) => { const Art = MENU_ART[m.art]; return html`<div key=${m.name} className=${"group min-w-0 overflow-hidden rounded-3xl bg-cream text-ink shadow-[0_24px_50px_-26px_rgba(0,0,0,.8)] transition duration-300 hover:-translate-y-1.5 " + (i === CONFIG.menu.length - 1 && CONFIG.menu.length % 2 ? "col-span-2 lg:col-span-1" : "")}>
+          <div className="grid aspect-[5/4] place-items-center p-4 lg:aspect-square" style=${{ background: m.bg }}>
+            <div className="fshadow h-[82%] aspect-square transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"><${Art} /></div>
+          </div>
+          <div className="p-4 sm:p-5">
+            <h3 className="font-display text-base font-extrabold leading-snug sm:text-lg">${m.name}</h3>
+            <a href=${waLink(`Hello ${CONFIG.school} team, I would like to ask about ${m.name} at ${CONFIG.eventTitle}.`)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-crimson hover:text-deep"><${Icon} name="MessageCircle" size=${15} /> Ask on WhatsApp</a>
+          </div>
+        </div>`; })}
+      </div>
+      <div className="reveal mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl glass p-6 sm:flex-row sm:items-center">
+        <p className="flex items-center gap-3 text-cream/90"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun text-ink"><${Icon} name="Phone" size=${20} /></span><span><span className="block text-xs tracking-widest text-cream/60">WHATSAPP</span><span className="font-display text-xl font-black">${CONFIG.phoneDisplay}</span></span></p>
+        <a href=${waLink(`Hello ${CONFIG.school} team, I would like to know more about ${CONFIG.eventTitle}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 font-bold text-ink transition hover:brightness-110"><${Icon} name="MessageCircle" size=${20} /> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Gallery ---------------- */
+const GALLERY = [
+  { key: "pizza", label: "Pizza", Art: Pizza, cls: "col-span-2 row-span-2", bg: "radial-gradient(circle at 30% 25%, #F26B1D, #B3171D 70%)" },
+  { key: "burger", label: "Burgers", Art: Burger, cls: "", bg: "linear-gradient(150deg,#FFC93C,#F26B1D)" },
+  { key: "sandwich", label: "Sandwiches", Art: Sandwich, cls: "", bg: "linear-gradient(150deg,#7A0F14,#3A090C)" },
+  { key: "cup", label: "Cold Drinks", Art: Cup, cls: "col-span-2", bg: "linear-gradient(120deg,#F26B1D,#FFC93C)" },
+  { key: "fries", label: "Fries", Art: Fries, cls: "col-span-2", bg: "linear-gradient(120deg,#B3171D,#7A0F14)" },
+  { key: "cone", label: "Ice Cream", Art: Cone, cls: "col-span-2", bg: "linear-gradient(120deg,#FFF4E0,#F6C98B)" }
+];
+
+function Tile({ item, editMode }) {
+  const [photo, setPhoto] = useState(null);
+  const { Art } = item;
+  const onFile = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; try { setPhoto(await readImage(f, 1100)); } catch (err) {} e.target.value = ""; };
+  return html`<figure className=${"group relative overflow-hidden rounded-3xl " + item.cls} style=${{ background: item.bg }}>
+    ${photo
+      ? html`<img src=${photo} alt=${item.label} className="absolute inset-0 h-full w-full object-cover" />`
+      : html`<div className="absolute inset-0 flex items-center justify-center p-5 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"><div className="fshadow aspect-square h-[84%] max-w-full"><${Art} /></div></div>`}
+    <figcaption className="glass-dark absolute bottom-3 left-3 rounded-full px-4 py-1.5 text-sm font-semibold text-cream">${item.label}</figcaption>
+    ${editMode && html`<label className="absolute right-3 top-3 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-sun text-ink shadow-lg" title="Replace with your photo">
+      <input type="file" accept="image/*" className="hidden-file" onChange=${onFile} aria-label=${"Add photo for " + item.label} /><${Icon} name="Camera" size=${18} />
+    </label>`}
+  </figure>`;
+}
+
+function Gallery({ editMode }) {
+  return html`<section id="gallery" className="relative overflow-hidden bg-ink py-20 text-cream sm:py-28">
+    <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-crimson/30 blur-3xl" aria-hidden="true"></div>
+    <div className="wrap relative">
+      <div className="reveal max-w-2xl">
+        <${Eyebrow} light=${true}>FOOD GALLERY<//>
+        <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">A taste of the <span className="grad-text">carnival</span></h2>
+        <p className="mt-4 text-lg text-cream/75">Pizzas, burgers, sandwiches, cold drinks and more.</p>
+        ${editMode && html`<p className="mt-3 rounded-xl bg-sun/15 px-4 py-3 text-sm text-sun">Edit mode: use the camera button on any tile to show your own photo.</p>`}
+      </div>
+      <div className="reveal mt-10 grid auto-rows-[138px] grid-cols-2 gap-3 sm:auto-rows-[170px] sm:gap-4 md:grid-cols-4 lg:auto-rows-[190px]">
+        ${GALLERY.map((g) => html`<${Tile} key=${g.key} item=${g} editMode=${editMode} />`)}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Team ---------------- */
+const initials = (n) => n.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?";
+let nextMemberId = 1000;
+
+function Member({ m, editMode, onChange, onRemove }) {
+  const leader = /leader/i.test(m.role);
+  const onFile = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; try { onChange({ photo: await readImage(f, 420) }); } catch (err) {} e.target.value = ""; };
+  const field = "w-full rounded-lg border border-ink/20 bg-cream px-3 py-2 text-center text-sm text-ink";
+  return html`<div className=${"relative min-w-0 rounded-3xl border bg-white p-6 text-center shadow-[0_10px_30px_-18px_rgba(122,15,20,.5)] transition duration-300 hover:-translate-y-1.5 " + (leader ? "border-tangerine/60" : "border-ink/10")}>
+    ${editMode && html`<button type="button" onClick=${onRemove} aria-label=${"Remove " + m.name} className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-ink/5 text-ink/60 hover:bg-crimson hover:text-cream"><${Icon} name="Trash2" size=${15} /></button>`}
+    <div className="relative mx-auto h-28 w-28 rounded-full bg-gradient-to-br from-sun via-tangerine to-crimson p-1">
+      <div className="grid h-full w-full place-items-center overflow-hidden rounded-full bg-sand font-display text-3xl font-black text-deep">
+        ${m.photo ? html`<img src=${m.photo} alt=${m.name} className="h-full w-full object-cover" />` : initials(m.name)}
+      </div>
+      ${editMode && html`<label className="absolute bottom-0 right-0 grid h-9 w-9 cursor-pointer place-items-center rounded-full bg-ink text-sun shadow-lg" title="Add photo">
+        <input type="file" accept="image/*" className="hidden-file" onChange=${onFile} aria-label=${"Add photo for " + m.name} /><${Icon} name="Camera" size=${16} /></label>`}
+    </div>
+    ${editMode
+      ? html`<div className="mt-5 flex flex-col gap-2">
+          <input className=${field} value=${m.name} onChange=${(e) => onChange({ name: e.target.value })} aria-label="Member name" />
+          <input className=${field} value=${m.role} onChange=${(e) => onChange({ role: e.target.value })} aria-label="Position" />
+        </div>`
+      : html`<h3 className="mt-5 break-words font-display text-lg font-extrabold text-ink">${m.name}</h3>
+        <p className=${"mx-auto mt-2 inline-block rounded-full px-3 py-1 text-xs font-bold tracking-wide " + (leader ? "bg-sun text-ink" : "bg-sand text-deep")}>${m.role}</p>`}
+  </div>`;
+}
+
+function Team({ editMode, setEditMode, members, setMembers }) {
+  const update = (id, patch) => setMembers((ms) => ms.map((m) => (m.id === id ? { ...m, ...patch } : m)));
+  const remove = (id) => setMembers((ms) => ms.filter((m) => m.id !== id));
+  const add = () => setMembers((ms) => [...ms, { id: nextMemberId++, name: "New Member", role: "Team Member", photo: null }]);
+  return html`<section id="team" className="bg-sand py-20 text-ink sm:py-28">
+    <div className="wrap">
+      <div className="reveal flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <${Eyebrow}>THE PEOPLE BEHIND THE EVENT<//>
+          <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">Meet our <span className="text-crimson">team</span></h2>
+        </div>
+        <button type="button" onClick=${() => setEditMode(!editMode)} className=${"inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition " + (editMode ? "border-ink bg-ink text-cream" : "border-ink/25 text-ink hover:border-ink")}>
+          <${Icon} name=${editMode ? "Check" : "Pencil"} size=${16} /> ${editMode ? "Done editing" : "Edit team and photos"}
+        </button>
+      </div>
+      ${editMode && html`<p className="mt-5 rounded-xl bg-white px-4 py-3 text-sm text-ink/75">Edit mode: change names and roles, add photos, add or remove members. Changes last until the page is refreshed. To make them permanent, edit the team list at the top of the page code.</p>`}
+      <div className="reveal mt-10 grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        ${members.map((m) => html`<${Member} key=${m.id} m=${m} editMode=${editMode} onChange=${(p) => update(m.id, p)} onRemove=${() => remove(m.id)} />`)}
+        ${editMode && html`<button type="button" onClick=${add} className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-ink/30 p-6 font-semibold text-ink/70 transition hover:border-crimson hover:text-crimson">
+          <span className="grid h-14 w-14 place-items-center rounded-full bg-white"><${Icon} name="Plus" size=${26} /></span> Add member</button>`}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Ingredients ---------------- */
+function Ingredients({ onChoose }) {
+  return html`<section id="ingredients" className="relative overflow-hidden py-20 text-cream sm:py-28" style=${{ background: "radial-gradient(900px 500px at 50% 0%, rgba(242,107,29,.35), transparent 65%), linear-gradient(180deg,#5A0A0E,#2A0709 70%,#140B0A)" }}>
+    <div className="dots" aria-hidden="true"></div>
+    <div className="wrap relative">
+      <div className="reveal mx-auto max-w-2xl text-center">
+        <${Eyebrow} light=${true}>INGREDIENT SPONSORSHIP<//>
+        <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">Sponsor our <span className="grad-text">ingredients</span></h2>
+        <p className="mt-4 text-lg text-cream/75">No money needed. Pick the items you can provide for our food stall and we will take it from there.</p>
+      </div>
+      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        ${CONFIG.ingredients.map((g, i) => html`<article key=${g.id} className="reveal flex min-w-0 flex-col rounded-[28px] bg-cream p-7 text-ink shadow-[0_24px_50px_-22px_rgba(0,0,0,.7)] transition duration-300 hover:-translate-y-2" style=${{ "--d": i * 0.07 + "s" }}>
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-tangerine to-crimson text-cream shadow-lg"><${Icon} name=${g.icon} size=${28} /></span>
+          <h3 className="mt-5 font-display text-xl font-black tracking-wide">${g.title}</h3>
+          <p className="mt-1 text-sm font-medium text-crimson">For: ${g.forItem}</p>
+          <div className="my-5 h-px w-full bg-ink/15"></div>
+          <ul className="flex flex-1 flex-col gap-3">
+            ${g.items.map((b, j) => html`<li key=${j} className="flex gap-3 text-[15px] font-medium leading-relaxed">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-deep text-sun"><${Icon} name="Check" size=${14} /></span><span>${b}</span></li>`)}
+          </ul>
+          <button type="button" onClick=${() => onChoose(g.id)} className="mt-7 w-full rounded-full bg-ink px-6 py-3.5 text-sm font-black tracking-wider text-cream transition hover:bg-deep">I CAN PROVIDE THIS</button>
+        </article>`)}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Why sponsor ---------------- */
+function Why() {
+  const items = [
+    ["MapPin", "Local Brand Awareness", "Put your name in front of the families and neighbours who live and shop nearby."],
+    ["Users", "Promotion Among Students and Families", "Reach students, parents and teachers together, in one place."],
+    ["Eye", "Business Visibility", "Your shop's name displayed at our food stall and mentioned during the event."],
+    ["Heart", "Community Engagement", "Show the neighbourhood that you stand behind local school events."],
+    ["BookOpen", "Support for Student Activities", "Your ingredients help our students put together a great event."]
+  ];
+  const span = ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"];
+  return html`<section id="why" className="py-20 text-ink sm:py-28" style=${{ background: "linear-gradient(135deg,#FFC93C 0%,#F6A21E 55%,#F26B1D 100%)" }}>
+    <div className="wrap">
+      <div className="reveal max-w-3xl">
+        <p className="mb-3 text-xs font-bold tracking-[.3em] text-deep">WHY SPONSOR OUR EVENT?</p>
+        <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">Your brand. Our event. A great partnership!</h2>
+      </div>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        ${items.map(([icon, title, text], i) => html`<div key=${title} className=${"reveal min-w-0 rounded-3xl bg-cream p-7 shadow-[0_18px_40px_-24px_rgba(90,10,14,.8)] transition duration-300 hover:-translate-y-1.5 " + span[i] + (i === 4 ? " sm:col-span-2" : "")} style=${{ "--d": i * 0.07 + "s" }}>
+          <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-deep text-sun"><${Icon} name=${icon} size=${24} /></span>
+          <h3 className="font-display text-xl font-extrabold leading-snug">${title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink/75">${text}</p>
+        </div>`)}
+      </div>
+      <div className="reveal mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl bg-ink p-7 text-cream sm:flex-row sm:items-center sm:p-9">
+        <p className="font-display text-2xl font-black leading-tight">Ready to be part of <span className="text-sun">Food Carnival 2026</span>?</p>
+        <button type="button" onClick=${() => go("enquire")} className="shrink-0 rounded-full bg-sun px-8 py-4 font-bold text-ink transition hover:bg-tangerine">Become a Sponsor</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Enquiry ---------------- */
+const FIELD_IDS = { business: "f-business", owner: "f-owner", mobile: "f-mobile", email: "f-email", picks: "f-pick-Sandwich" };
+
+function Enquiry({ picks, setPicks }) {
+  const [form, setForm] = useState({ business: "", owner: "", mobile: "", email: "", message: "" });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const msgRef = useRef(null);
+  const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
+
+  const validate = () => {
+    const er = {};
+    if (!form.business.trim()) er.business = "Please enter your business or shop name.";
+    if (!form.owner.trim()) er.owner = "Please enter the owner's name.";
+    if (!/^(\+?91)?[6-9]\d{9}$/.test(form.mobile.replace(/[\s-]/g, ""))) er.mobile = "Enter a valid 10-digit mobile number.";
+    if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) er.email = "That email address looks incomplete.";
+    if (!picks.length) er.picks = "Choose at least one ingredient you can provide.";
+    return er;
+  };
+
+  const message = [
+    `Hello ${CONFIG.school} team,`,
+    `I would like to sponsor ingredients for the ${CONFIG.eventTitle} food stall.`,
+    "",
+    `Business / Shop: ${form.business.trim() || "-"}`,
+    `Owner: ${form.owner.trim() || "-"}`,
+    `Mobile: ${form.mobile.trim() || "-"}`,
+    form.email.trim() ? `Email: ${form.email.trim()}` : null,
+    `Ingredients I can provide: ${picks.length ? picks.map((id) => { const g = CONFIG.ingredients.find((x) => x.id === id); return g ? g.title : id; }).join(", ") : "-"}`,
+    form.message.trim() ? `Message: ${form.message.trim()}` : null
+  ].filter((l) => l !== null).join("\n");
+
+  const onSend = (e) => {
+    const er = validate();
+    setErrors(er);
+    const keys = Object.keys(er);
+    if (keys.length) {
+      e.preventDefault();
+      const el = document.getElementById(FIELD_IDS[keys[0]]);
+      if (el) { el.focus(); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      return;
+    }
+    setSent(true);
+  };
+
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(message); setCopied(true); setTimeout(() => setCopied(false), 2200); }
+    catch (err) { if (msgRef.current) { msgRef.current.focus(); msgRef.current.select(); } }
+  };
+
+  const input = (bad) => "w-full rounded-xl border bg-white px-4 py-3 text-ink placeholder:text-ink/40 focus:border-tangerine focus:outline-none focus:ring-2 focus:ring-tangerine/40 " + (bad ? "border-crimson" : "border-ink/15");
+  const Err = ({ k }) => (errors[k] ? html`<p className="mt-1.5 text-sm font-medium text-crimson" role="alert">${errors[k]}</p>` : null);
+  const label = "mb-2 block text-sm font-semibold text-ink";
+  const opt = html`<span className="font-normal text-ink/50"> (optional)</span>`;
+
+  return html`<section id="enquire" className="relative overflow-hidden bg-ink py-20 text-cream sm:py-28">
+    <div className="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-tangerine/20 blur-3xl" aria-hidden="true"></div>
+    <div className="wrap relative grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-14">
+      <div className="reveal min-w-0">
+        <${Eyebrow} light=${true}>SPONSORSHIP ENQUIRY<//>
+        <h2 className="font-display text-4xl font-black uppercase leading-[1.02] sm:text-5xl">Let's make it <span className="grad-text">happen</span></h2>
+        <p className="mt-5 text-lg text-cream/75">Tell us about your shop and the ingredients you can provide. Your enquiry opens in WhatsApp, ready to send to our organizing team.</p>
+        <div className="mt-8 flex flex-col gap-4 rounded-3xl glass p-6">
+          <p className="flex items-center gap-3 text-cream/90"><span className="grid h-10 w-10 place-items-center rounded-full bg-sun text-ink"><${Icon} name="Phone" size=${18} /></span><span><span className="block text-xs tracking-widest text-cream/60">CONTACT NUMBER</span><span className="font-semibold">${CONFIG.phoneDisplay}</span></span></p>
+          <p className="flex items-center gap-3 text-cream/90"><span className="grid h-10 w-10 place-items-center rounded-full bg-sun text-ink"><${Icon} name="Calendar" size=${18} /></span><span><span className="block text-xs tracking-widest text-cream/60">EVENT DATE</span><span className="font-semibold">${CONFIG.eventDate}</span></span></p>
+          <a href=${waLink(`Hello ${CONFIG.school} team, I would like to know more about sponsoring ${CONFIG.eventTitle}.`)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-ink transition hover:brightness-110">
+            <${Icon} name="MessageCircle" size=${20} /> Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <form className="reveal min-w-0 rounded-[28px] bg-cream p-6 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)] sm:p-9" noValidate onSubmit=${(e) => e.preventDefault()}>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="min-w-0"><label htmlFor="f-business" className=${label}>Business / Shop Name</label>
+            <input id="f-business" className=${input(errors.business)} value=${form.business} onChange=${set("business")} placeholder="Your shop or cafe name" autoComplete="organization" /><${Err} k="business" /></div>
+          <div className="min-w-0"><label htmlFor="f-owner" className=${label}>Owner Name</label>
+            <input id="f-owner" className=${input(errors.owner)} value=${form.owner} onChange=${set("owner")} placeholder="Full name" autoComplete="name" /><${Err} k="owner" /></div>
+          <div className="min-w-0"><label htmlFor="f-mobile" className=${label}>Mobile Number</label>
+            <input id="f-mobile" type="tel" inputMode="tel" className=${input(errors.mobile)} value=${form.mobile} onChange=${set("mobile")} placeholder="10-digit mobile number" autoComplete="tel" /><${Err} k="mobile" /></div>
+          <div className="min-w-0"><label htmlFor="f-email" className=${label}>Email Address${opt}</label>
+            <input id="f-email" type="email" className=${input(errors.email)} value=${form.email} onChange=${set("email")} placeholder="you@example.com" autoComplete="email" /><${Err} k="email" /></div>
+        </div>
+
+        <fieldset className="mt-6 min-w-0">
+          <legend className=${label}>Ingredients you can provide</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            ${CONFIG.ingredients.map((g) => html`<label key=${g.id} className="relative block cursor-pointer">
+              <input id=${"f-pick-" + g.id} type="checkbox" className="peer sr-only" checked=${picks.includes(g.id)} onChange=${() => { setPicks(picks.includes(g.id) ? picks.filter((x) => x !== g.id) : [...picks, g.id]); if (errors.picks) setErrors({ ...errors, picks: undefined }); }} />
+              <span className=${"flex items-center gap-3 rounded-2xl border-2 bg-white px-4 py-3 transition peer-checked:border-tangerine peer-checked:bg-sun/30 peer-focus-visible:ring-4 peer-focus-visible:ring-tangerine/40 " + (errors.picks ? "border-crimson" : "border-ink/12")}>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sand text-deep"><${Icon} name=${g.icon} size=${16} /></span>
+                <span className="text-sm font-bold leading-tight">${g.title}</span>
+              </span>
+            </label>`)}
+          </div>
+          <${Err} k="picks" />
+        </fieldset>
+
+        <div className="mt-6"><label htmlFor="f-message" className=${label}>Message${opt}</label>
+          <textarea id="f-message" rows="4" className=${input(false)} value=${form.message} onChange=${set("message")} placeholder="Quantity you can give, delivery or pick-up, anything else?"></textarea></div>
+
+        <a href=${waLink(message)} target="_blank" rel="noopener noreferrer" onClick=${onSend} className="mt-7 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-6 py-4 text-base font-black tracking-wide text-ink shadow-lg transition hover:brightness-110">
+          <${Icon} name="Send" size=${20} /> Send enquiry on WhatsApp</a>
+
+        ${sent && html`<div className="mt-5 rounded-2xl border border-ink/10 bg-white p-5" role="status">
+          <p className="flex items-center gap-2 font-semibold text-deep"><${Icon} name="Check" size=${18} /> WhatsApp should open in a new tab.</p>
+          <p className="mt-1 text-sm text-ink/70">If it does not, copy this message and send it to ${CONFIG.phoneDisplay}.</p>
+          <textarea ref=${msgRef} readOnly rows="6" value=${message} className="mt-3 w-full rounded-xl border border-ink/15 bg-cream/60 p-3 text-sm"></textarea>
+          <button type="button" onClick=${copy} className="mt-3 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream"><${Icon} name=${copied ? "Check" : "Copy"} size=${16} /> ${copied ? "Copied" : "Copy message"}</button>
+        </div>`}
+      </form>
+    </div>
+  </section>`;
+}
+
+/* ---------------- Footer ---------------- */
+function Footer({ members }) {
+  return html`<footer className="relative overflow-hidden text-cream" style=${{ background: "linear-gradient(180deg,#140B0A,#5A0A0E)" }}>
+    <div className="wrap py-16">
+      <p className="mx-auto max-w-3xl text-center font-display text-3xl font-black leading-tight sm:text-5xl"><span className="grad-text">${CONFIG.closingTagline}</span></p>
+      <div className="mt-14 grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="min-w-0">
+          <${Logo} />
+          <p className="mt-5 font-display text-lg font-extrabold">${CONFIG.school}</p>
+          <p className="text-cream/70">${CONFIG.eventTitle}</p>
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-xs font-bold tracking-[.25em] text-sun">ORGANIZING TEAM</h3>
+          <ul className="mt-4 space-y-1.5 text-cream/80">${members.map((m) => html`<li key=${m.id}>${m.name}<span className="text-cream/50"> · ${m.role}</span></li>`)}</ul>
+        </div>
+        <div className="min-w-0">
+          <h3 className="text-xs font-bold tracking-[.25em] text-sun">CONTACT</h3>
+          <p className="mt-4 flex items-center gap-2 text-cream/85"><${Icon} name="Phone" size=${16} className="text-sun" /> ${CONFIG.phoneDisplay}</p>
+          <p className="mt-2 flex items-center gap-2 text-cream/85"><${Icon} name="Calendar" size=${16} className="text-sun" /> Event Date: ${CONFIG.eventDate}</p>
+        </div>
+      </div>
+      <p className="mt-12 text-center text-sm text-cream/50">© 2026 ${CONFIG.school}. ${CONFIG.eventTitle} sponsorship proposal.</p>
+    </div>
+  </footer>`;
+}
+
+/* ---------------- Floating buttons ---------------- */
+function Floating() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { const f = () => setShow(window.scrollY > 700); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  const pos = { right: "max(16px, env(safe-area-inset-right, 0px))" };
+  return html`<div>
+    <button type="button" aria-label="Back to top" onClick=${() => window.scrollTo({ top: 0, behavior: "smooth" })} className=${"fixed z-40 grid h-12 w-12 place-items-center rounded-full bg-sun text-ink shadow-xl transition duration-300 hover:bg-tangerine " + (show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0")} style=${{ ...pos, bottom: "calc(84px + env(safe-area-inset-bottom, 0px))" }}><${Icon} name="ArrowUp" size=${22} /></button>
+    <a href=${waLink(`Hello ${CONFIG.school} team, I would like to know more about sponsoring ${CONFIG.eventTitle}.`)} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="fixed z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,.6)] transition hover:scale-110" style=${{ ...pos, bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}><${Icon} name="MessageCircle" size=${28} /></a>
+  </div>`;
+}
+
+/* ---------------- App ---------------- */
+function App() {
+  const [picks, setPicks] = useState([]);
+  const [editMode, setEditMode] = useState(false);
+  const [members, setMembers] = useState(() => CONFIG.team.map((m, i) => ({ ...m, id: i + 1 })));
+
+  useEffect(() => {
+    const els = [...document.querySelectorAll(".reveal")];
+    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.1 });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+
+  const choose = (id) => { setPicks((p) => (p.includes(id) ? p : [...p, id])); go("enquire"); };
+
+  return html`<div>
+    <${Nav} />
+    <main>
+      <${Hero} />
+      <${Marquee} />
+      <${About} />
+      <${Menu} />
+      <${Gallery} editMode=${editMode} />
+      <${Team} editMode=${editMode} setEditMode=${setEditMode} members=${members} setMembers=${setMembers} />
+      <${Ingredients} onChoose=${choose} />
+      <${Why} />
+      <${Enquiry} picks=${picks} setPicks=${setPicks} />
+    </main>
+    <${Footer} members=${members} />
+    <${Floating} />
+  </div>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+
+</body></html>
